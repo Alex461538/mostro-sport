@@ -1,0 +1,12 @@
+[submodule "mostro-sport-backend"]
+	path = mostro-sport-backend
+	url = https://github.com/Alex461538/mostro-sport-backend.git
+[submodule "mostro-sport-front"]
+	path = mostro-sport-front
+	url = https://github.com/DavidSolorza/mostro-sport-front.git
+[submodule "mostro-sport-notifications"]
+	path = mostro-sport-notifications
+	url = https://github.com/Alex461538/mostro-sport-notifications.git
+[submodule "sports-management-api"]
+	path = sports-management-api
+	url = https://github.com/juanfesalaz0917/sports-management-api.git

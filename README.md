@@ -1,0 +1,1 @@
+Copie las credenciales que le dieron en el trabajo y ya, dele al `docker compose up` y listo.
