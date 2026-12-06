@@ -24,11 +24,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 8000
-      DB_HOST: mysql
-      DB_PORT: 3306
-      DB_USER: root
-      DB_PASS: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
-      DB_NAME: torneos_deportivos
+      DB_HOST: ${DB_HOST:-mysql}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-root}
+      DB_PASS: ${DB_PASS:-${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}}
+      DB_NAME: ${SPORTS_DB_NAME:-torneos_deportivos}
       MS_SECURITY: http://security-api:8000
       MS_NOTIFICATIONS: http://notifications:8000
       NOTIFICATIONS_DEFAULT_RECIPIENT: ${NOTIFICATIONS_DEFAULT_RECIPIENT:-}
@@ -63,9 +63,9 @@ services:
       context: ./mostro-sport-backend
     environment:
       SERVER_PORT: 8000
-      DB_URL: jdbc:mysql://mysql:3306/security_ms_db
-      DB_USERNAME: root
-      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      DB_URL: jdbc:mysql://${DB_HOST:-mysql}:${DB_PORT:-3306}/security_ms_db
+      DB_USERNAME: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASS:-${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
