@@ -46,7 +46,7 @@ DROP TABLE IF EXISTS `profiles`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `profiles` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `birth_date` datetime(6) NOT NULL,
+  `birth_date` date NOT NULL,
   `phone` varchar(20) NOT NULL,
   `user_id` bigint NOT NULL,
   PRIMARY KEY (`id`),
